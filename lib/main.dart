@@ -441,11 +441,11 @@ void initState() {
 
         Row(
           children: [
-            socialButton(Icons.code, 'https://github.com/YOUR_USERNAME'),
+            socialButton(Icons.code, 'https://github.com/vipulvikraman'),
             const SizedBox(width: 15),
             socialButton(
               Icons.business,
-              'https://www.linkedin.com/in/YOUR_USERNAME/',
+              'https://www.linkedin.com/in/vipul-vikraman-472592241',
             ),
             const SizedBox(width: 15),
             socialButton(Icons.email_outlined, 'mailto:vipulvikraman96@gmail.com'),
@@ -552,8 +552,8 @@ void initState() {
             runSpacing: 15,
             children: [
               infoCard('Education', 'B.Tech & M.Tech', icon: Icons.school),
-              infoCard('Specialization', 'VLSI & Embedded', icon: Icons.memory),
-              infoCard('Current Focus', 'Mobile Development', icon: Icons.phone_android),
+              infoCard('Specialization', 'VLSI & Embedded Systems', icon: Icons.memory),
+              infoCard('Current Focus', 'Mobile Application Development', icon: Icons.phone_android),
             ],
           ),
         ],
@@ -682,9 +682,9 @@ void initState() {
         'title': 'OS Engineer',
         'company': 'ETG Group, C-DAC Trivandrum',
         'description':
-            'Working on software engineering and '
-            'real-time communication, including '
-            'MQTT-based location sharing.',
+    'Working on software engineering, real-time communication, '
+    'MQTT-based location sharing, and vehicle tracking '
+    'integration for the ERSS 112 application.',
       },
       {
   'title': 'M.Tech Intern',
@@ -776,24 +776,25 @@ void initState() {
 
   Widget buildProjects() {
     final projects = [
-      {
-        'name': 'Samrudhi Fresh Hub',
-        'description':
-            'Fish shop ordering application with OTP '
-            'authentication, product catalogue, cart, '
-            'checkout and payment integration.',
-        'tech': 'Flutter | Firebase | Supabase',
-        'icon': Icons.shopping_basket,
-      },
-      {
-        'name': 'TrendIQ',
-        'description':
-            'Market trend analysis application with '
-            'market simulation, technical indicators '
-            'and real-time candle generation.',
-        'tech': 'Flutter | Node.js | PostgreSQL',
-        'icon': Icons.trending_up,
-      },
+      // {
+      //   'name': 'Samrudhi Fresh Hub',
+      //   'description':
+      //       'Fish shop ordering application with OTP '
+      //       'authentication, product catalogue, cart, '
+      //       'checkout and payment integration.',
+      //   'tech': 'Flutter | Firebase | Supabase',
+      //   'icon': Icons.shopping_basket,
+      // },
+      // {
+      //   'name': 'TrendIQ',
+      //   'description':
+      //       'Market trend analysis application with '
+      //       'market simulation, technical indicators '
+      //       'and real-time candle generation.',
+      //   'tech': 'Flutter | Node.js | PostgreSQL',
+      //   'icon': Icons.trending_up,
+      // },
+      
       {
         'name': 'Smart Canteen System',
         'description':
@@ -929,7 +930,7 @@ void initState() {
 
             ElevatedButton.icon(
               onPressed: () {
-                openLink('mailto:YOUR_EMAIL@gmail.com');
+                openLink('mailto:vipulvikraman96@gmail.com');
               },
               icon: const Icon(Icons.email),
               label: const Text('Send Email'),
@@ -1069,110 +1070,148 @@ class _OpeningAnimationState extends State<OpeningAnimation>
           width: double.infinity,
           height: double.infinity,
           color: const Color(0xFF080F1D),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              // Subtle background glow
-              Positioned.fill(
-                child: CustomPaint(
-                  painter: ReactorBackgroundPainter(),
-                ),
-              ),
+          child: 
+Stack(
+  children: [
+    // Full-screen background
+    Positioned.fill(
+      child: CustomPaint(
+        painter: ReactorBackgroundPainter(),
+      ),
+    ),
 
-              // Arc Reactor
-              Positioned(
-                top: MediaQuery.of(context).size.height * 0.20,
-                child: SizedBox(
-                  width: 310,
-                  height: 310,
-                  child: CustomPaint(
-                    painter: OpeningReactorPainter(
-                      progress: progress,
-                    ),
-                  ),
-                ),
-              ),
+    // Technical grid overlay
+    Positioned.fill(
+      child: CustomPaint(
+        painter: HudGridPainter(),
+      ),
+    ),
 
-              // VV Logo
-              Positioned(
-                top: MediaQuery.of(context).size.height * 0.20,
-                child: SizedBox(
-                  width: 310,
-                  height: 310,
-                  child: Center(
-                    child: Opacity(
-                      opacity: logoOpacity,
-                      child: const Text(
-                        'VV',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 55,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 5,
-                          shadows: [
-                            Shadow(
-                              color: Color(0xFF168BFF),
-                              blurRadius: 25,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-
-              // Name and designation
-              Positioned(
-                top: MediaQuery.of(context).size.height * 0.67,
-                left: 20,
-                right: 20,
-                child: Opacity(
-                  opacity: nameOpacity,
-                  child: Column(
-                    children: [
-                      const Text(
-                        'VIPUL VIKRAMAN',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 4,
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'SOFTWARE ENGINEER',
-                        style: TextStyle(
-                          color: Color(0xFF42C5FF),
-                          fontSize: 13,
-                          letterSpacing: 5,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 25),
-
-                      // Loading line
-                      SizedBox(
-                        width: 180,
-                        child: LinearProgressIndicator(
-                          value: progress,
-                          minHeight: 3,
-                          backgroundColor:
-                              const Color(0xFF263750),
-                          valueColor:
-                              const AlwaysStoppedAnimation<Color>(
-                            Color(0xFF42C5FF),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+    // Top status
+    const Positioned(
+      top: 45,
+      left: 30,
+      right: 30,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            'V.V // SYSTEM',
+            style: TextStyle(
+              color: Color(0xFF42C5FF),
+              letterSpacing: 3,
+              fontSize: 12,
+            ),
           ),
+          Text(
+            'SYSTEM INITIALIZING',
+            style: TextStyle(
+              color: Colors.white70,
+              letterSpacing: 2,
+              fontSize: 10,
+            ),
+          ),
+        ],
+      ),
+    ),
+
+    // // Left technical information
+    // Positioned(
+    //   left: 25,
+    //   top: MediaQuery.of(context).size.height * 0.38,
+    //   child: const HudInfo(
+    //     title: 'CORE POWER',
+    //     value: '100%',
+    //   ),
+    // ),
+
+    // // Right technical information
+    // Positioned(
+    //   right: 25,
+    //   top: MediaQuery.of(context).size.height * 0.38,
+    //   child: const HudInfo(
+    //     title: 'SYSTEM',
+    //     value: 'ONLINE',
+    //   ),
+    // ),
+
+    // Arc Reactor
+    Align(
+      alignment: const Alignment(0, -0.15),
+      child: SizedBox(
+        width: 310,
+        height: 310,
+        child: CustomPaint(
+          painter: OpeningReactorPainter(
+            progress: progress,
+          ),
+        ),
+      ),
+    ),
+
+    // VV logo
+    Align(
+      alignment: const Alignment(0, -0.15),
+      child: Opacity(
+        opacity: logoOpacity,
+        child: const Text(
+          'VV',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 55,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 5,
+          ),
+        ),
+      ),
+    ),
+
+    // Bottom identity
+    Positioned(
+      bottom: 90,
+      left: 20,
+      right: 20,
+      child: Opacity(
+        opacity: nameOpacity,
+        child: Column(
+          children: [
+            const Text(
+              'VIPUL VIKRAMAN',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 27,
+                fontWeight: FontWeight.bold,
+                letterSpacing: 4,
+              ),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'SOFTWARE ENGINEER',
+              style: TextStyle(
+                color: Color(0xFF42C5FF),
+                letterSpacing: 5,
+                fontSize: 12,
+              ),
+            ),
+            const SizedBox(height: 25),
+            SizedBox(
+              width: 200,
+              child: LinearProgressIndicator(
+                value: progress,
+                minHeight: 3,
+                backgroundColor: Color(0xFF263750),
+                valueColor: AlwaysStoppedAnimation(
+                  Color(0xFF42C5FF),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  ],
+)
+
         );
       },
     );
@@ -1635,3 +1674,78 @@ class _AnimatedTypingTextState extends State<AnimatedTypingText> {
   }
 }
 
+
+class HudInfo extends StatelessWidget {
+  final String title;
+  final String value;
+
+  const HudInfo({
+    super.key,
+    required this.title,
+    required this.value,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            color: Color(0xFF42C5FF),
+            fontSize: 9,
+            letterSpacing: 2,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          value,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 15,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: 5),
+        Container(
+          width: 65,
+          height: 2,
+          color: const Color(0xFF168BFF),
+        ),
+      ],
+    );
+  }
+}
+
+class HudGridPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0xFF42C5FF).withOpacity(0.07)
+      ..strokeWidth = 0.6;
+
+    const spacing = 35.0;
+
+    for (double x = 0; x < size.width; x += spacing) {
+      canvas.drawLine(
+        Offset(x, 0),
+        Offset(x, size.height),
+        paint,
+      );
+    }
+
+    for (double y = 0; y < size.height; y += spacing) {
+      canvas.drawLine(
+        Offset(0, y),
+        Offset(size.width, y),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) {
+    return false;
+  }
+}
