@@ -486,23 +486,29 @@ void initState() {
           ],
         ),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(23),
-          child: Image.asset(
-  'assets/images/profile.png',
-  width: 280,
-  height: 320,
-  fit: BoxFit.cover,
-  errorBuilder: (context, error, stackTrace) {
-    debugPrint('Profile image loading failed: $error');
+  borderRadius: BorderRadius.circular(23),
+  child: Image.asset(
+    'assets/images/profile.png',
+    width: 280,
+    height: 320,
+    fit: BoxFit.cover,
+    alignment: Alignment.center,
+    errorBuilder: (context, error, stackTrace) {
+      debugPrint('Profile image error: $error');
 
-    return const Icon(
-      Icons.person,
-      size: 100,
-      color: Colors.white,
-    );
-  },
-)
+      return Container(
+        width: 280,
+        height: 320,
+        color: AppColors.card,
+        child: const Icon(
+          Icons.person,
+          size: 100,
+          color: Colors.white,
         ),
+      );
+    },
+  ),
+),
       ),
     );
   }
