@@ -545,9 +545,10 @@ void initState() {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'I am a Software Engineer with an academic '
-            'background in Electrical and Electronics '
-            'Engineering and VLSI & Embedded Systems.',
+            'I am a Software Engineer with a Master\'s degree in VLSI and Embedded Systems and a Bachelor\'s degree in Electrical and Electronics Engineering. '
+            'My primary focus is software development, particularly Flutter application development, backend integration and real-time communication. '
+            'I have worked with Flutter, Dart, Python, Node.js, Firebase, Supabase and PostgreSQL. I also have an engineering background '
+            'in embedded systems and IoT, which helps me approach software development with a broader understanding of hardware and system integration.',
             style: TextStyle(fontSize: 17, height: 1.8, color: AppColors.grey),
           ),
 
@@ -707,9 +708,11 @@ void initState() {
   'title': 'M.Tech Intern',
   'company': 'ETG Group, C-DAC Trivandrum',
   'description':
-      'Designed and developed a smart canteen management system '
-      'with NFC-based mobile card reading, '
-      'transaction tracking, and report generation.',
+      'Designed and developed a Flutter-based mobile application for smart canteen management using RFID technology.'
+      'Implemented RFID card-based transactions to record food purchases, including tea, snacks, and lunch. '
+      'Developed offline data storage and synchronization across multiple mobile devices. Integrated a Python-based desktop '
+      'application for generating transaction reports and managing canteen records.',
+      
 },
     ];
 
@@ -729,8 +732,10 @@ void initState() {
           timelineCard(
             'M.Tech',
             'VLSI and Embedded Systems',
-            'Postgraduate specialization in VLSI '
-                'and embedded technologies.',
+            'My M.Tech dissertation was titled "Reconfigurable and Adaptive Environmental Monitoring System Using VEGA Processor." '
+                'The project involved the VEGA ET1031 microprocessor, interfacing sensors such as DHT11, HC-SR04, MQ135 and '
+                'BMP180, and wireless communication using LoRa and ESP8266. I also worked on IoT-based environmental data '
+                'monitoring using Adafruit IO.',
           ),
 
           timelineCard(
