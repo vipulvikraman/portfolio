@@ -178,10 +178,19 @@ void initState() {
   }
 
   Future<void> downloadResume() async {
-    final uri = Uri.base.resolve('assets/documents/resume.pdf');
+  final uri = Uri.base.resolve(
+    'assets/assets/documents/resume.pdf',
+  );
 
-    await openLink(uri.toString());
+  final opened = await launchUrl(
+    uri,
+    webOnlyWindowName: '_blank',
+  );
+
+  if (!opened) {
+    debugPrint('Could not open resume: $uri');
   }
+}
 
   // ===================================================
   // BUILD
@@ -479,18 +488,20 @@ void initState() {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(23),
           child: Image.asset(
-            'images/profile.png',
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) {
-              return const Center(
-                child: Icon(
-                  Icons.person,
-                  size: 120,
-                  color: AppColors.secondary,
-                ),
-              );
-            },
-          ),
+  'assets/images/profile.png',
+  width: 280,
+  height: 320,
+  fit: BoxFit.cover,
+  errorBuilder: (context, error, stackTrace) {
+    debugPrint('Profile image loading failed: $error');
+
+    return const Icon(
+      Icons.person,
+      size: 100,
+      color: Colors.white,
+    );
+  },
+)
         ),
       ),
     );
